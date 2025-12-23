@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ultimate Romantic Prank 💌</title>
+<style>
+body{
+  margin:0;
+  height:100vh;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  background:linear-gradient(135deg,#ff9a9e,#fad0c4);
+  font-family:'Arial',sans-serif;
+  overflow:hidden;
+}
+h1{
+  color:#fff;
+  text-shadow:0 0 10px rgba(0,0,0,0.3);
+  text-align:center;
+}
+#countdown{
+  font-size:40px;
+  color:white;
+  margin-top:20px;
+}
+#question{
+  display:none;
+  font-size:32px;
+  color:white;
+  margin-bottom:20px;
+  animation:fadeIn 1.5s ease;
+}
+.options{
+  display:none;
+}
+button{
+  padding:12px 25px;
+  font-size:18px;
+  border:none;
+  border-radius:25px;
+  cursor:pointer;
+  margin:10px;
+}
+#bestBtn{
+  background:#ff4d6d;
+  color:white;
+}
+#friendBtn{
+  background:#fff;
+  color:#ff4d6d;
+  position:absolute;
+  width:150px;
+  height:50px;
+  font-size:18px;
+}
+.heart{
+  position:absolute;
+  font-size:22px;
+  animation:float 4s linear forwards;
+  opacity:0.8;
+}
+@keyframes float{
+  0%{transform:translateY(0);opacity:1;}
+  100%{transform:translateY(-600px);opacity:0;}
+}
+@keyframes fadeIn{
+  from{opacity:0;transform:scale(0.8);}
+  to{opacity:1;transform:scale(1);}
+}
+</style>
+</head>
+<body>
+
+<h1>Someone has a secret message for you 💌</h1>
+<button id="revealBtn">Reveal Now</button>
+<div id="countdown"></div>
+<div id="question">Will you be mine? 💖</div>
+<div class="options">
+  <button id="bestBtn">A. Bestfriend</button>
+  <button id="friendBtn">B. Friend</button>
+</div>
+
+<audio id="music" loop>
+  <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3">
+</audio>
+
+<script>
+const revealBtn=document.getElementById("revealBtn");
+const countdown=document.getElementById("countdown");
+const question=document.getElementById("question");
+const options=document.querySelector(".options");
+const friendBtn=document.getElementById("friendBtn");
+const bestBtn=document.getElementById("bestBtn");
+const music=document.getElementById("music");
+let friendClickCount=5;
+const friendMessages=[
+  "Kyu 🥺",
+  "Aisa kese ho skta h 😭",
+  "Rasmalai 😭",
+  "Rani sahiba 🥺",
+  "Moto rani 🥺🥺"
+];
+
+// Continuous hearts
+function createHeart(){
+  const heart=document.createElement("div");
+  heart.className="heart";
+  heart.innerText="💖";
+  heart.style.left=Math.random()*window.innerWidth+"px";
+  heart.style.bottom="0px";
+  heart.style.fontSize=(Math.random()*20+15)+"px";
+  document.body.appendChild(heart);
+  setTimeout(()=>heart.remove(),4000);
+}
+setInterval(createHeart,500); // every 0.5 sec
+
+// Friend button random move
+function moveFriendBtn(){
+  const x=Math.random()*(window.innerWidth-160); // width safe margin
+  const y=Math.random()*(window.innerHeight-60); // height safe margin
+  friendBtn.style.left=x+"px";
+  friendBtn.style.top=y+"px";
+}
+
+// Reveal button click
+revealBtn.onclick=()=>{
+  music.play();
+  revealBtn.style.display="none";
+
+  let time=10;
+  countdown.innerText=time;
+
+  const timer=setInterval(()=>{
+    time--;
+    countdown.innerText=time;
+
+    if(time<=0){
+      clearInterval(timer);
+      countdown.style.display="none";
+      question.style.display="block";
+      options.style.display="block";
+    }
+  },1000);
+};
+
+// Bestfriend button click
+bestBtn.onclick=()=>{
+  alert("Shukriya moti 🥹");
+  setTimeout(()=>alert("Bhgwan tujhe 1000 bacche de 🥹"), 200); // 0.2 sec delay for effect
+};
+
+// Friend button hover -> move
+friendBtn.onmouseover=moveFriendBtn;
+
+// Friend button click -> show messages + move
+friendBtn.onclick=()=>{
+  alert(friendMessages[friendClickCount % friendMessages.length]);
+  friendClickCount++;
+  moveFriendBtn(); // optional: move on click too
+};
+</script>
+
+</body>
+</html>
